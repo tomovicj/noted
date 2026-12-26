@@ -1,0 +1,26 @@
+{
+  "name": "server",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file=../.env src/index.ts",
+    "start": "node --env-file=../.env src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-validator": "^7.3.2",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

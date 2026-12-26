@@ -1,0 +1,23 @@
+{
+  "name": "noted",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/tomovicj/noted#readme",
+  "bugs": {
+    "url": "https://github.com/tomovicj/noted/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomovicj/noted.git"
+  },
+  "license": "MIT",
+  "author": "Jovan Tomovic",
+  "type": "module",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev:client": "npm run dev -w client",
+    "dev:server": "npm run dev -w server",
+    "build": "npm run build -w client",
+    "start": "npm run build && npm run start -w server"
+  }
+}
