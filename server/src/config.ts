@@ -23,9 +23,18 @@ function readJwtSecret(): string {
   return secret;
 }
 
+function readCorsOrigin(): string {
+  const origin = process.env.CORS_ORIGIN?.trim();
+  if (!origin || !URL.canParse(origin) || new URL(origin).origin !== origin) {
+    throw new Error("CORS_ORIGIN must be one exact origin, such as http://127.0.0.1:3000");
+  }
+  return origin;
+}
+
 const config = {
   port: readPort(),
   jwtSecret: readJwtSecret(),
+  corsOrigin: readCorsOrigin(),
 };
 
 export default config;
