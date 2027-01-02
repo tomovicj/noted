@@ -9,6 +9,7 @@ import {
 } from "./notes.repository.ts";
 import { noteIdRules, noteRules } from "./notes.validators.ts";
 import { validate } from "../middleware/validate.ts";
+import { logEvent } from "../audit/audit.repository.ts";
 
 const router = Router();
 
@@ -45,6 +46,7 @@ router.put<{ id: string }>(
       res.status(404).json({ message: "Note not found." });
       return;
     }
+    logEvent("note_updated", req.ip, res.locals.userId);
     res.json(note);
   },
 );
@@ -55,6 +57,7 @@ router.delete<{ id: string }>("/:id", ...noteIdRules, validate, (req, res) => {
     res.status(404).json({ message: "Note not found." });
     return;
   }
+  logEvent("note_deleted", req.ip, res.locals.userId);
   res.status(204).end();
 });
 

@@ -34,7 +34,7 @@ router.post("/register", ...registerRules, validate, async (req, res) => {
 router.post("/login", loginLimiter, ...loginRules, validate, async (req, res) => {
   const { email, password } = req.body;
 
-  const tokens = await login(email, password);
+  const tokens = await login(email, password, req.ip);
   if (!tokens) {
     res.status(401).json({ message: "Wrong email or password, or the account is temporarily locked." });
     return;
@@ -49,7 +49,7 @@ router.post("/login", loginLimiter, ...loginRules, validate, async (req, res) =>
 
 router.post("/refresh", (req, res) => {
   const refreshToken = readRefreshCookie(req);
-  const tokens = refreshToken ? refresh(refreshToken) : null;
+  const tokens = refreshToken ? refresh(refreshToken, req.ip) : null;
   if (!tokens) {
     res.clearCookie(REFRESH_COOKIE, refreshCookieOptions);
     res.status(401).json({ message: "Session expired. Log in again." });
@@ -66,7 +66,7 @@ router.post("/refresh", (req, res) => {
 router.post("/logout", (req, res) => {
   const refreshToken = readRefreshCookie(req);
   if (refreshToken) {
-    logout(refreshToken);
+    logout(refreshToken, req.ip);
   }
 
   res.clearCookie(REFRESH_COOKIE, refreshCookieOptions);
